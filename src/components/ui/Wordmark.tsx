@@ -1,21 +1,22 @@
 import Link from "next/link";
 import styles from "./Wordmark.module.css";
 
-/** Lane mark + "ClearLane Auto". Links home unless `asLink` is false. */
+/** Road-to-sunrise mark + "ClearLane Auto". Links home unless `asLink` is false. */
 export function Wordmark({ asLink = true, tone = "dark" }: { asLink?: boolean; tone?: "dark" | "light" }) {
   const content = (
     <>
-      <svg className={styles.mark} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-        <rect width="40" height="40" rx="11" fill="var(--teal-700)" />
+      {/* A clear road sweeping toward a sun rising on the horizon: "a clearer
+          road to your next policy". Corners are rounded by CSS clip-path, so
+          the mark needs no SVG ids and can appear twice on a page. */}
+      <svg className={styles.mark} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" fill="var(--teal-700)" />
+        <path d="M19.7 25.5a8.6 8.6 0 0 1 17.2 0Z" fill="var(--amber-400)" />
+        <rect y="25.5" width="48" height="22.5" fill="var(--teal-800)" />
+        <path d="M0 50C10 40.5 20.5 32.5 27.1 25.5h2.4C31.4 33 36.8 41 48 50Z" fill="#fff" />
         <path
-          d="M13.5 33 18.5 7h3l5 26"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M20.54 48.5h6.69l-.91-7h-4.41ZM23.12 37.6h3.25l.49-4.5h-2.03ZM25.88 30.6h1.42l.52-2.4h-.89Z"
+          fill="var(--teal-800)"
         />
-        <path d="M20 28.5v-3.5M20 20v-3M20 12.2v-1.7" stroke="var(--amber-400)" strokeWidth="2.6" strokeLinecap="round" />
       </svg>
       <span className={styles.text}>
         ClearLane<span className={styles.suffix}> Auto</span>
