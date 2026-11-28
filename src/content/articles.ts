@@ -24,6 +24,7 @@ export const LIABILITY_PREVIEW: ResourceEntry = {
   title: "Liability vs. full coverage, in plain English",
   excerpt: "What each one pays for, and what it leaves out.",
   tag: "Coverage",
+  meta: "3 min read",
   thumb: "coverage",
 };
 
@@ -31,6 +32,7 @@ export const TIMING_PREVIEW: ResourceEntry = {
   title: "When is a good time to compare car insurance?",
   excerpt: "Renewals, moves, a new car or a new driver.",
   tag: "Shopping",
+  meta: "3 min read",
   thumb: "timing",
 };
 
