@@ -1,0 +1,191 @@
+.card {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.car {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-800);
+}
+.headTitle {
+  display: block;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+.headSub {
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+/* Shared columns: badge, name, bar. The gap row below uses the same. */
+.row,
+.gapRow {
+  display: grid;
+  grid-template-columns: 2.25rem 5.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+}
+.gapRow {
+  grid-template-columns: calc(2.25rem + 5.5rem + var(--space-3)) minmax(0, 1fr);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--navy-900);
+  font-weight: 800;
+}
+.row[data-lowest] .badge {
+  background: var(--amber-100);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.track {
+  position: relative;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+}
+
+.fill {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--teal-700);
+  transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 180ms);
+}
+.row[data-lowest] .fill {
+  background: var(--amber-400);
+}
+
+/* "Lowest" tag sits just past the end of the lowest bar. */
+.tag {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--w) + 0.5rem);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  transform: translateY(-50%);
+  transition: opacity 300ms var(--ease) 900ms;
+}
+
+.guide {
+  position: absolute;
+  top: calc(var(--space-4) / -2);
+  bottom: calc(var(--space-4) / -2);
+  left: var(--x);
+  border-left: 2px dashed rgb(14 34 57 / 0.3);
+  transform: translateX(-1px);
+  transition: opacity 300ms var(--ease) 1100ms;
+}
+
+/* Pull the bracket up to meet the guides under the last bar. */
+.gapRow {
+  margin-top: calc(var(--space-5) * -1 + var(--space-4) / 2);
+}
+.gapTrack {
+  position: relative;
+  height: 3.5rem;
+}
+/* A bracket from the lowest bar's end to the highest's. */
+.gap {
+  position: absolute;
+  top: 0;
+  left: var(--from);
+  width: calc(var(--to) - var(--from));
+  height: 0.75rem;
+  border: 2px solid var(--navy-900);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  transition: opacity 300ms var(--ease) 1100ms;
+}
+.gapLabel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--amber-100);
+  color: var(--navy-900);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.caption {
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+}
+
+/* Animation: collapsed until the card scrolls into view. */
+.card[data-phase="ready"] .fill {
+  width: 0;
+}
+.card[data-phase="ready"] .tag,
+.card[data-phase="ready"] .guide,
+.card[data-phase="ready"] .gap {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .tag,
+  .guide,
+  .gap {
+    transition: none;
+  }
+}
+
+@media (max-width: 29.99rem) {
+  .row {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+  .track {
+    grid-column: 1 / -1;
+  }
+  .gapRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gapRow > span:first-child {
+    display: none;
+  }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CoverageExplorer } from "@/components/home/CoverageExplorer";
+import { PriceGap } from "@/components/home/PriceGap";
 import { ComparisonForm } from "@/components/compare/ComparisonForm";
 import { ComparisonProvider } from "@/components/compare/ComparisonProvider";
 import { Accordion, type AccordionItem } from "@/components/ui/Accordion";
@@ -145,20 +146,18 @@ export default function HomePage() {
       {/* Why compare */}
       <section className="section" aria-labelledby="why-title">
         <div className={`container ${styles.why}`}>
+          <PriceGap />
           <div className={styles.whyCopy}>
             <span className="eyebrow">Shopping around</span>
             <h2 id="why-title" className={styles.whyTitle}>
               Why compare?
             </h2>
-            <p className={styles.whyLede}>
-              Every insurer prices risk its own way, and your life keeps changing. A quick look makes sure your
-              coverage still fits.
-            </p>
+            <p className={styles.whyLede}>Same driver. Same car. Different prices.</p>
+            <FeatureGrid items={REASONS} columns={1} />
             <CompareLink className="btn btn-primary btn-lg">
               Compare my options <ArrowRightIcon />
             </CompareLink>
           </div>
-          <FeatureGrid items={REASONS} columns={1} />
         </div>
       </section>
 
