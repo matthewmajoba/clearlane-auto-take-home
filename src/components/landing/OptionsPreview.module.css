@@ -122,12 +122,6 @@
   user-select: none;
 }
 
-.caption {
-  margin-top: var(--space-3);
-  color: var(--ink-muted);
-  font-size: var(--fs-xs);
-  text-align: center;
-}
 
 @media (min-width: 56.25rem) {
   .inner {

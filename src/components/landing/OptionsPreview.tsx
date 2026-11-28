@@ -60,7 +60,6 @@ export function OptionsPreview() {
               </li>
             ))}
           </ul>
-          <figcaption className={styles.caption}>Your options and prices depend on you.</figcaption>
         </figure>
       </div>
     </section>
