@@ -92,21 +92,6 @@
   background: var(--amber-400);
 }
 
-/* "Lowest" tag sits just past the end of the lowest bar. */
-.tag {
-  position: absolute;
-  top: 50%;
-  left: calc(var(--w) + 0.5rem);
-  padding: 0.15rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background: var(--navy-900);
-  color: var(--white);
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  transform: translateY(-50%);
-  transition: opacity 300ms var(--ease) 900ms;
-}
-
 .guide {
   position: absolute;
   top: calc(var(--space-4) / -2);
@@ -150,16 +135,10 @@
   white-space: nowrap;
 }
 
-.caption {
-  color: var(--ink-muted);
-  font-size: var(--fs-xs);
-}
-
 /* Animation: collapsed until the card scrolls into view. */
 .card[data-phase="ready"] .fill {
   width: 0;
 }
-.card[data-phase="ready"] .tag,
 .card[data-phase="ready"] .guide,
 .card[data-phase="ready"] .gap {
   opacity: 0;
@@ -167,7 +146,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fill,
-  .tag,
   .guide,
   .gap {
     transition: none;

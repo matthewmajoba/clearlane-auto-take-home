@@ -90,11 +90,6 @@ export function PriceGap() {
                     the bars to the gap bracket below. */}
                 <span className={styles.guide} style={{ "--x": `${LOW}%` } as React.CSSProperties} aria-hidden="true" />
                 <span className={styles.guide} style={{ "--x": `${HIGH}%` } as React.CSSProperties} aria-hidden="true" />
-                {lowest && (
-                  <span className={styles.tag} style={{ "--w": `${width}%` } as React.CSSProperties} aria-hidden="true">
-                    Lowest
-                  </span>
-                )}
               </span>
             </li>
           );
@@ -109,12 +104,10 @@ export function PriceGap() {
             className={styles.gap}
             style={{ "--from": `${LOW}%`, "--to": `${HIGH}%` } as React.CSSProperties}
           >
-            <span className={styles.gapLabel}>The gap you&apos;d miss by not comparing</span>
+            <span className={styles.gapLabel}>The price gap you&apos;d miss by not comparing</span>
           </span>
         </span>
       </div>
-
-      <figcaption className={styles.caption}>Illustration only, not real prices.</figcaption>
     </figure>
   );
 }
