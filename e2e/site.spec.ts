@@ -145,7 +145,7 @@ test.describe("Homepage", () => {
 
   test("resources link to the article and label the previews", async ({ page }) => {
     await page.goto("/home");
-    await expect(page.getByText("Preview · coming soon")).toHaveCount(2);
+    await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(2);
     await page.getByRole("link", { name: "What affects your car insurance rate?" }).click();
     await expect(page).toHaveURL(new RegExp(`${ARTICLE}$`));
   });
