@@ -79,7 +79,6 @@ export function CoverageExplorer() {
         tabIndex={0}
         className={styles.panel}
       >
-        <span className="tag tag-amber">Example only, not a policy or quote</span>
         <h3 className={styles.panelTitle}>{selected.name}</h3>
         <p className={styles.summary}>{selected.summary}</p>
 
