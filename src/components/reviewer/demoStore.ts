@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import { withAttribution } from "@/lib/attribution";
-import { clearResume } from "@/lib/client/draftStore";
 
 /**
  * Guided demo progress. Kept in sessionStorage so the demo survives the full
@@ -78,7 +77,6 @@ export function demoLandingUrl() {
 /** Starts (or restarts) the demo on a fresh load of the campaign page. */
 export function startDemo() {
   setDemo({ active: true, step: 0 });
-  clearResume(); // Each run starts from the first question.
   window.location.assign(demoLandingUrl());
 }
 

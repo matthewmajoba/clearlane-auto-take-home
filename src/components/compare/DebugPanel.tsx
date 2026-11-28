@@ -13,7 +13,6 @@ const DRAFT_STATUS: Record<DraftStatus, string> = {
   saving: "Saving in the background…",
   saved: "Saved",
   failed: "Couldn't save (the visitor wasn't affected)",
-  restored: "Restored from earlier in this session",
 };
 
 const SCENARIOS: { value: MockScenario; label: string }[] = [

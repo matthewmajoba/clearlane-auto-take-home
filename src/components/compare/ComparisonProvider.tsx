@@ -17,7 +17,7 @@ import { validateZip } from "@/lib/zip";
 import { setAnalyticsVariant, track, type AgeSelectSource } from "@/lib/client/analytics";
 import { getClientAttribution } from "@/lib/client/attributionStore";
 import { ComparisonRequestError, saveDraft, startComparison } from "@/lib/client/comparisonApi";
-import { clearResume, readResume, setLastDraft, writeResume } from "@/lib/client/draftStore";
+import { setLastDraft } from "@/lib/client/draftStore";
 import { shouldSimulateFailure } from "@/lib/client/mockScenario";
 import { getSessionId } from "@/lib/client/session";
 
@@ -40,7 +40,6 @@ export type ComparisonState = {
 
 type Action =
   | { type: "age_selected"; age: AgeRangeId }
-  | { type: "restored"; age: AgeRangeId }
   | { type: "edit_age" }
   | { type: "zip_changed"; zip: string }
   | { type: "zip_invalid"; message: string }
@@ -64,9 +63,6 @@ export function comparisonReducer(state: ComparisonState, action: Action): Compa
   switch (action.type) {
     case "age_selected":
       return { ...state, age: action.age, step: "zip", status: state.status === "error" ? "idle" : state.status };
-    case "restored":
-      // Only into a fresh form: never overwrite answers given on this page.
-      return state.age === null && state.status === "idle" ? { ...state, age: action.age, step: "zip" } : state;
     case "edit_age":
       return { ...state, step: "age" };
     case "zip_changed": {
@@ -176,17 +172,6 @@ export function ComparisonProvider({
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  // Resume: a visitor who chose an age earlier in this tab session comes
-  // back to the ZIP question with that age kept. No focus move, so nothing
-  // jumps or pops a keyboard on load.
-  useEffect(() => {
-    const saved = readResume();
-    if (!saved) return;
-    draftId.current = saved.draftId;
-    setLastDraft({ status: "restored", payload: null, draftId: saved.draftId });
-    dispatch({ type: "restored", age: saved.age });
-  }, []);
-
   /** Early capture of the age answer. Fire and forget: never blocks the form. */
   const captureDraft = useCallback(
     (age: AgeRangeId) => {
@@ -198,12 +183,10 @@ export function ComparisonProvider({
         landing_variant: variant,
         ...(draftId.current ? { draft_id: draftId.current } : {}),
       };
-      writeResume({ age, draftId: draftId.current });
       setLastDraft({ status: "saving", payload, draftId: draftId.current });
       void saveDraft(payload).then((id) => {
         if (id) draftId.current ??= id;
         if (seq !== draftSeq.current) return; // A newer answer has its own save.
-        if (id) writeResume({ age, draftId: id });
         setLastDraft({ status: id ? "saved" : "failed", payload, draftId: id ?? draftId.current });
       });
     },
@@ -304,7 +287,6 @@ export function ComparisonProvider({
       });
       // The one place comparison_started fires: after the API confirms.
       track("comparison_started", { attempt: payload.attempt, comparison_id: comparisonId });
-      clearResume(); // Done: a later visit starts fresh.
       requestFocus("success");
       dispatch({ type: "submit_succeeded", comparisonId });
     } catch (error) {
@@ -321,7 +303,6 @@ export function ComparisonProvider({
   const reset = useCallback(() => {
     attempts.current = 0;
     draftId.current = null;
-    clearResume();
     setLastDraft(null);
     requestFocus("age");
     dispatch({ type: "reset" });

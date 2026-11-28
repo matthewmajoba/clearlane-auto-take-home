@@ -59,7 +59,7 @@ test.describe("Early capture of the age answer", () => {
     await expect(form.getByRole("alert")).toHaveCount(0);
   });
 
-  test("a returning visitor picks up at the ZIP question, until the comparison starts", async ({ page }) => {
+  test("a reload starts fresh, with no age pre-selected", async ({ page }) => {
     await page.goto("/compare");
     const form = heroForm(page);
     const saved = page.waitForResponse(DRAFTS);
@@ -67,18 +67,8 @@ test.describe("Early capture of the age answer", () => {
     await saved;
 
     await page.reload();
-    await expect(form.getByText("Last question", { exact: true })).toBeVisible();
-    await expect(form.getByText("65+")).toBeVisible();
-    // Restoring doesn't count as a new answer, and doesn't grab focus.
-    expect((await events(page)).map((e) => e.event)).not.toContain("age_selected");
-    await expect(form.getByLabel("What's your ZIP code?")).not.toBeFocused();
-
-    await form.getByLabel("What's your ZIP code?").fill("02134");
-    await form.locator("button[type=submit]").click();
-    await expect(form.getByRole("heading", { name: /comparison has started/ })).toBeVisible();
-
-    await page.reload();
     await expect(form.getByText("Question 1 of 2", { exact: true })).toBeVisible();
+    await expect(form.locator('[aria-pressed="true"]')).toHaveCount(0);
   });
 
   test("the debug panel shows the draft", async ({ page }) => {
