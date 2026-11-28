@@ -104,9 +104,3 @@
   font-weight: 700;
 }
 
-.soon {
-  color: var(--ink-muted);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  font-style: italic;
-}

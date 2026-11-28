@@ -41,17 +41,12 @@ export function ResourceCard({ entry, headingLevel = 3 }: { entry: ResourceEntry
         )}
       </Heading>
       <p className={styles.excerpt}>{entry.excerpt}</p>
-      {entry.href ? (
+      {entry.href && (
         <p className={styles.footer}>
           <span>{entry.meta}</span>
           <span className={styles.cue} aria-hidden="true">
             Read <ArrowRightIcon size={18} />
           </span>
-        </p>
-      ) : (
-        // A preview: labelled quietly where a live card shows its read link.
-        <p className={styles.footer}>
-          <span className={styles.soon}>Coming soon</span>
         </p>
       )}
       </div>
