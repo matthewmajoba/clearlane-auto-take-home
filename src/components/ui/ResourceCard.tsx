@@ -24,7 +24,7 @@ export function ResourceCard({ entry, headingLevel = 3 }: { entry: ResourceEntry
   return (
     <article className={styles.card} data-thumb={entry.thumb} data-linked={linked || undefined}>
       <span className={styles.watermark} aria-hidden="true">
-        <Icon size={132} />
+        <Icon size={104} />
       </span>
       <div className={styles.head}>
         <span className={styles.badge} aria-hidden="true">
