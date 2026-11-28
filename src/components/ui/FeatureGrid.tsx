@@ -5,10 +5,10 @@ import styles from "./FeatureGrid.module.css";
 export type Feature = { Icon: ComponentType<IconProps>; title: string; body: string };
 
 /**
- * Icon cards for short reasons ("Why compare?", "Why ClearLane"). On phones
- * each card becomes a compact row, so four reasons don't take four screens.
+ * Icon cards for short reasons ("Why compare?", "Why ClearLane"). On phones,
+ * and always with `columns={1}`, each card is a compact row (icon left).
  */
-export function FeatureGrid({ items, columns = 3 }: { items: Feature[]; columns?: 3 | 4 }) {
+export function FeatureGrid({ items, columns = 3 }: { items: Feature[]; columns?: 1 | 3 | 4 }) {
   return (
     <ul className={styles.grid} data-columns={columns}>
       {items.map(({ Icon, title, body }) => (

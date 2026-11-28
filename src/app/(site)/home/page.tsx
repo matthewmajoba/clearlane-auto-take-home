@@ -144,9 +144,21 @@ export default function HomePage() {
 
       {/* Why compare */}
       <section className="section" aria-labelledby="why-title">
-        <div className="container">
-          <SectionHeading id="why-title" eyebrow="Shopping around" title="Why compare?" />
-          <FeatureGrid items={REASONS} />
+        <div className={`container ${styles.why}`}>
+          <div className={styles.whyCopy}>
+            <span className="eyebrow">Shopping around</span>
+            <h2 id="why-title" className={styles.whyTitle}>
+              Why compare?
+            </h2>
+            <p className={styles.whyLede}>
+              Every insurer prices risk its own way, and your life keeps changing. A quick look makes sure your
+              coverage still fits.
+            </p>
+            <CompareLink className="btn btn-primary btn-lg">
+              Compare my options <ArrowRightIcon />
+            </CompareLink>
+          </div>
+          <FeatureGrid items={REASONS} columns={1} />
         </div>
       </section>
 

@@ -67,3 +67,33 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* One column: open rows split by hairlines, no card boxes. */
+.grid[data-columns="1"] {
+  gap: 0;
+}
+.grid[data-columns="1"] .card {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  padding: var(--space-5) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.grid[data-columns="1"] .card + .card {
+  border-top: 1px solid var(--line);
+}
+.grid[data-columns="1"] .icon {
+  grid-row: span 2;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-800);
+}
+.grid[data-columns="1"] .name {
+  font-size: 1.25rem;
+}
