@@ -1,0 +1,135 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgb(251 248 243 / 0.92);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: var(--header-h);
+}
+
+.desktopNav {
+  display: none;
+  margin-inline: auto;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease);
+}
+.navLink:hover {
+  color: var(--ink);
+  background: var(--sand-strong);
+  text-decoration: none;
+}
+.navLink[aria-current="page"] {
+  color: var(--teal-800);
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.45em;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.cta {
+  display: none;
+  white-space: nowrap;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-weight: 700;
+}
+.menuButton:hover {
+  border-color: var(--teal-700);
+}
+.menuButton[aria-expanded="true"] {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+.mobileNav {
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  padding-block: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+.mobileNav[hidden] {
+  display: none;
+}
+
+.mobileList {
+  list-style: none;
+  margin-bottom: var(--space-4);
+}
+.mobileList li + li {
+  border-top: 1px solid var(--line);
+}
+.mobileList .navLink {
+  display: flex;
+  min-height: 3.25rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem;
+}
+
+/* The full header (wordmark, four links, CTA) needs about 1,010px, so the
+   desktop nav starts at 1,024px with slightly tighter links until 1,200px.
+   Below that, the Menu button takes over. Labels never wrap. */
+@media (min-width: 64rem) {
+  .desktopNav {
+    display: block;
+  }
+  .cta {
+    display: inline-flex;
+  }
+  .menuButton,
+  .mobileNav {
+    display: none;
+  }
+  .mobileNav:not([hidden]) {
+    display: none;
+  }
+  .actions {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .desktopNav .navLink {
+    padding-inline: 0.6rem;
+  }
+}

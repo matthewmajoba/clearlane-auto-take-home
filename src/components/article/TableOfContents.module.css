@@ -1,0 +1,55 @@
+.toc {
+  font-size: var(--fs-small);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  color: var(--navy-700);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.list li {
+  counter-increment: toc;
+}
+
+.link {
+  display: flex;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+  align-items: center;
+  padding: 0.35rem var(--space-3);
+  border-left: 3px solid var(--line);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink-muted);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.link::before {
+  content: counter(toc, decimal-leading-zero);
+  color: var(--line-strong);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.link:hover {
+  color: var(--ink);
+  background: var(--sand);
+}
+.link[aria-current="location"] {
+  border-left-color: var(--teal-700);
+  background: var(--teal-50);
+  color: var(--teal-800);
+}
+.link[aria-current="location"]::before {
+  color: var(--teal-700);
+}

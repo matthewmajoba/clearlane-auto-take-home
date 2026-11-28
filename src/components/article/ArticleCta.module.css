@@ -1,0 +1,60 @@
+.cta {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--navy-900);
+  color: var(--white);
+  --focus-color: var(--amber-400);
+}
+
+.cta :global(.btn-primary) {
+  --btn-bg: var(--teal-300);
+  --btn-fg: var(--navy-900);
+  --btn-border: var(--teal-300);
+  box-shadow: none;
+}
+.cta :global(.btn-primary:hover) {
+  --btn-bg: #8be3d7;
+  --btn-border: #8be3d7;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--teal-300);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.body {
+  margin-top: var(--space-1);
+  color: rgb(255 255 255 / 0.8);
+  font-size: var(--fs-small);
+}
+
+.inline {
+  margin-block: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+  .inline {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
+
+.sidebar .button {
+  width: 100%;
+  padding-inline: 1rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}

@@ -1,0 +1,22 @@
+.picker {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.label {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.resume {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.resume p {
+  color: rgb(255 255 255 / 0.85);
+}
+.resume strong {
+  color: var(--white);
+}

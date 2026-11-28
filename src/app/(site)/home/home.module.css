@@ -1,0 +1,112 @@
+/* Hero: full-bleed photo, navy fade behind the words. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3rem, 1.5rem + 6vw, 6rem);
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 55% 60%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(14 34 57 / 0.8), rgb(14 34 57 / 0.55) 55%, rgb(14 34 57 / 0.35));
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.heroCopy {
+  max-width: 36rem;
+}
+
+.heroTitle {
+  color: var(--white);
+  font-size: var(--fs-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.heroLede {
+  margin-top: var(--space-4);
+  color: rgb(255 255 255 / 0.9);
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.heroLink {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.heroLink:hover {
+  color: var(--white);
+  text-decoration-color: var(--amber-400);
+}
+
+/* The form card keeps its own light styling on the dark hero. */
+.heroForm {
+  --focus-color: var(--navy-900);
+  color: var(--ink);
+}
+
+/* Resources */
+.cards {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+}
+.cards > li {
+  display: flex;
+}
+.cards > li > * {
+  flex: 1;
+}
+
+/* FAQ */
+.faq {
+  max-width: calc(46rem + var(--gutter) * 2);
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .hero {
+    min-height: min(44rem, calc(100vh - 4rem));
+    display: grid;
+    align-items: center;
+  }
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+    gap: var(--space-8);
+    justify-content: space-between;
+  }
+  /* Fade only behind the words, so the lake and mountain stay bright. */
+  .hero::after {
+    background: linear-gradient(90deg, rgb(14 34 57 / 0.85), rgb(14 34 57 / 0.55) 45%, rgb(14 34 57 / 0.15) 75%);
+  }
+}

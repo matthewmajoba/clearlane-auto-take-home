@@ -1,0 +1,39 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.wordmark:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+}
+
+.text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.suffix {
+  color: var(--teal-700);
+  font-weight: 600;
+}
+
+.light,
+.light:hover {
+  color: var(--white);
+}
+.light .suffix {
+  color: var(--teal-300);
+}

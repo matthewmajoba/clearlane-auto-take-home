@@ -1,0 +1,363 @@
+.article {
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+/* Header */
+.header {
+  max-width: calc(50rem + var(--gutter) * 2);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  list-style: none;
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--space-2);
+  color: var(--line-strong);
+}
+.breadcrumb a {
+  color: var(--ink-muted);
+}
+.breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.title {
+  font-size: var(--fs-display);
+  margin-bottom: var(--space-5);
+}
+
+.intro {
+  max-width: 40rem;
+}
+
+/* Byline with a desk avatar; a thin rule closes the header, as in print
+   features. */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--teal-700);
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.author {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.meta {
+  color: var(--ink-muted);
+}
+
+/* Body + sidebar */
+.layout {
+  display: grid;
+  /* minmax(0, …) lets the table scroll inside its wrapper instead of
+     stretching the column (and the page) past the viewport on mobile. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  max-width: calc(64rem + var(--gutter) * 2);
+  margin-top: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  padding-bottom: var(--section-y);
+}
+
+.body {
+  max-width: 42rem;
+  font-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  line-height: 1.7;
+}
+
+.body p {
+  text-wrap: pretty;
+}
+
+/* Lead image. The section is its own formatting context (flow-root), so
+   the float can't leak into the next section. */
+.lead {
+  display: flow-root;
+}
+
+.figure {
+  margin: 0 0 var(--space-5);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.figure figcaption {
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.credit {
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .figure {
+    float: inline-start;
+    width: min(44%, 20rem);
+    margin-block: 0.4rem var(--space-3);
+    margin-inline: 0 var(--space-6);
+  }
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.body section + section {
+  margin-top: var(--space-7);
+}
+
+.body h2 {
+  margin-bottom: var(--space-4);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.95rem);
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+
+.body p + p,
+.body ul + p,
+.body p + ul {
+  margin-top: var(--space-4);
+}
+
+.subhead {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.25rem;
+}
+.list li::marker {
+  color: var(--teal-700);
+}
+
+.mobileToc {
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.mobileToc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  padding: 0 var(--space-4);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+}
+.mobileToc summary::-webkit-details-marker {
+  display: none;
+}
+.mobileToc summary svg {
+  transition: transform 200ms var(--ease);
+}
+.mobileToc[open] summary {
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.mobileToc[open] summary svg {
+  transform: rotate(180deg);
+}
+.mobileToc > nav {
+  padding: var(--space-4);
+}
+
+/* Callout */
+.callout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  border-left: 4px solid var(--amber-400);
+  border-radius: var(--radius-sm);
+  background: var(--amber-100);
+}
+.callout svg {
+  color: #7a4d00;
+  margin-top: 0.2rem;
+}
+.calloutTitle {
+  font-weight: 800;
+}
+.callout p + p {
+  margin-top: var(--space-1);
+}
+
+/* Table */
+.tableWrap {
+  margin-block: var(--space-5);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.table caption {
+  padding: var(--space-4);
+  text-align: left;
+  font-weight: 800;
+  border-bottom: 1px solid var(--line);
+}
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+}
+.table thead th {
+  background: var(--sand);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-700);
+}
+.table tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+.table tbody th {
+  font-weight: 700;
+}
+
+.control {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--teal-50);
+  color: var(--teal-800);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Phones: fold the "Your control" column under the factor name so the
+   table fits without sideways scrolling. */
+.controlInline {
+  display: block;
+  width: fit-content;
+  margin-top: var(--space-2);
+}
+.controlCol {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .controlInline {
+    display: none;
+  }
+  .controlCol {
+    display: table-cell;
+  }
+}
+
+.disclaimer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+
+/* Sidebar: hidden on mobile (inline CTAs + collapsible contents instead) */
+.sidebar {
+  display: none;
+}
+
+.sidebarInner {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Related */
+.cards {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+}
+.cards > li {
+  display: flex;
+}
+.cards > li > * {
+  flex: 1;
+}
+
+@media (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--space-8);
+  }
+  .header {
+    max-width: calc(64rem + var(--gutter) * 2);
+  }
+  .sidebar {
+    display: block;
+  }
+  .mobileToc {
+    display: none;
+  }
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

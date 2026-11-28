@@ -1,0 +1,77 @@
+/* Minimal header: no navigation, so the only way forward is the form. */
+.header {
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4rem;
+}
+
+/* Hero: a full-bleed photo of the open road, with one card on top. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 2rem + 9vw, 7rem) clamp(2.5rem, 1rem + 5vw, 5rem);
+  background: var(--navy-900);
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 62% 55%;
+}
+
+/* A light wash so the card reads as the one thing to look at. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(14 34 57 / 0.1), rgb(14 34 57 / 0.35));
+}
+
+.heroInner {
+  display: grid;
+  justify-items: center;
+}
+
+.heroCard {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.heroTitle {
+  font-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.6rem);
+  line-height: 1.12;
+}
+
+.heroSub {
+  color: var(--ink-muted);
+  font-size: var(--fs-lede);
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    align-items: center;
+    min-height: min(46rem, calc(100vh - 4rem));
+  }
+  /* Card on the left, so the road and the low sun stay in view. */
+  .heroInner {
+    justify-items: start;
+  }
+  .hero::after {
+    background: linear-gradient(90deg, rgb(14 34 57 / 0.35), rgb(14 34 57 / 0) 60%);
+  }
+}
+
+/* FAQ */
+.faq {
+  max-width: calc(46rem + var(--gutter) * 2);
+}
