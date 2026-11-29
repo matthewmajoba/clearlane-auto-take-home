@@ -60,6 +60,7 @@ export function OptionsPreview() {
               </li>
             ))}
           </ul>
+          <figcaption className={styles.note}>Illustrative. Your prices show after you compare.</figcaption>
         </figure>
       </div>
     </section>

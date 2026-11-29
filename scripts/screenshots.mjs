@@ -25,7 +25,8 @@ const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undef
 await mkdir(OUT, { recursive: true });
 
 async function capture(name, path, device, { fullPage = true, prepare } = {}) {
-  const context = await browser.newContext(device);
+  // Reduced motion: scroll-in animations show their finished state in a full-page capture.
+  const context = await browser.newContext({ ...device, reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto(BASE_URL + path, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: HIDE_OVERLAYS });

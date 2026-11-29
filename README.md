@@ -2,6 +2,10 @@
 
 Three connected pages for ClearLane Auto, a fictional auto insurance comparison and referral service. Built with Next.js 16, React 19 and TypeScript, styled with CSS Modules.
 
+**Live preview:** https://clearlane-auto-take-home.vercel.app/compare
+
+Try it the way an ad click would arrive: [/compare?utm_source=google&utm_campaign=age_test_q4&click_id=clk_8F2a91](https://clearlane-auto-take-home.vercel.app/compare?utm_source=google&utm_campaign=age_test_q4&click_id=clk_8F2a91)
+
 ## Routes
 
 | Page | Route |
@@ -11,7 +15,7 @@ Three connected pages for ClearLane Auto, a fictional auto insurance comparison 
 | Blog article (Task 3) | `/blog/what-affects-your-car-insurance-rate` |
 | Mock API | `POST /api/comparisons` |
 
-Try the campaign page the way an ad click would arrive:
+Locally:
 `http://localhost:3000/compare?utm_source=google&utm_campaign=age_test_q4&click_id=clk_8F2a91`
 
 ## Setup and run

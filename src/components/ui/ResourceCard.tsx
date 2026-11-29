@@ -46,7 +46,13 @@ export function ResourceCard({ entry, headingLevel = 3 }: { entry: ResourceEntry
         </span>
       )}
       <p className={styles.excerpt}>{entry.excerpt}</p>
-      {entry.meta && <p className={styles.meta}>{entry.meta}</p>}
+      {(entry.meta || !linked) && (
+        <p className={styles.meta}>
+          {entry.meta}
+          {/* No page yet: say so quietly, so it doesn't read as a broken link. */}
+          {!linked && <>{entry.meta && " · "}Preview</>}
+        </p>
+      )}
     </article>
   );
 }
